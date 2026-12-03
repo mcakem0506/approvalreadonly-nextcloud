@@ -27,13 +27,13 @@ jobs:
         run: |
           set -euo pipefail
           while IFS= read -r -d '' file; do php -l "$file"; done < <(find appinfo lib templates -type f -name '*.php' -print0)
+      - name: Check public-source hygiene
+        run: bash scripts/audit-public.sh
       - name: Build Files menu
         run: |
           npm install --no-audit --no-fund
           npm run build
           node --check js/file-actions.js
-      - name: Check public-source hygiene
-        run: bash scripts/audit-public.sh
       - name: Package installable application
         run: |
           set -euo pipefail
