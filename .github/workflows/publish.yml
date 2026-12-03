@@ -1,0 +1,57 @@
+name: Publish v0.3.6 RC1
+
+on:
+  push:
+    paths:
+      - '.github/workflows/publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.repository == 'mcakem0506/approvalreadonly-nextcloud'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: none
+          coverage: none
+      - name: Check PHP syntax
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do php -l "$file"; done < <(find appinfo lib templates -type f -name '*.php' -print0)
+      - name: Build Files menu
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+          node --check js/file-actions.js
+      - name: Check public-source hygiene
+        run: bash scripts/audit-public.sh
+      - name: Package installable application
+        run: |
+          set -euo pipefail
+          mkdir -p dist/approvalreadonly
+          cp -a appinfo css js lib src templates scripts package.json webpack.config.cjs README.md CHANGELOG.md SECURITY.md LICENSE dist/approvalreadonly/
+          cd dist
+          zip -qr approvalreadonly-0.3.6-nc35-rc1.zip approvalreadonly
+          test -s approvalreadonly-0.3.6-nc35-rc1.zip
+      - name: Publish prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v0.3.6-rc1 >/dev/null 2>&1; then
+            echo "v0.3.6-rc1 already exists; leaving existing release unchanged."
+            exit 0
+          fi
+          gh release create v0.3.6-rc1 dist/approvalreadonly-0.3.6-nc35-rc1.zip \
+            --target "$GITHUB_SHA" \
+            --title "Approval Read-Only 0.3.6 RC1" \
+            --prerelease \
+            --notes "Public beta for Nextcloud 35. Contains a compiled Files menu action, read-only document fixation, owner-bound unlocking and audit history. Not production-certified. Concurrent ONLYOFFICE saves and WebDAV operations require further testing."
