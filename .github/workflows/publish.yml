@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/publish.yml'
+      - 'docs/release-trigger.md'
   workflow_dispatch:
 
 permissions:
