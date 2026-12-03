@@ -1,0 +1,30 @@
+/* Nextcloud 35 uses #content as the direct parent of this app page.
+   The former #app-content-only overflow rule did not give this page a scrollport. */
+#content {
+  overflow-y: auto !important;
+  /* Suppress the branded background image only on this app page. */
+  background: var(--color-main-background, #171717) !important;
+  background-image: none !important;
+  background-attachment: initial !important;
+  overflow-x: hidden;
+  height: calc(100vh - 50px);
+  height: calc(100dvh - var(--header-height, 50px));
+  min-height: 0;
+  overscroll-behavior-y: contain;
+}
+#app-content { overflow-y: auto; }
+.approvalreadonly-root { box-sizing: border-box; padding-bottom: 48px; border-radius: 12px; }
+.approvalreadonly-root{margin:20px auto;max-width:1100px;padding:20px;background:var(--color-main-background);color:var(--color-main-text)}.ar-toolbar,.ar-buttons{display:flex;align-items:center;gap:10px;margin:16px 0;flex-wrap:wrap}.approvalreadonly-root button{border:1px solid var(--color-border);padding:9px 14px;border-radius:8px;cursor:pointer}.approvalreadonly-root button:disabled{opacity:.45;cursor:not-allowed}.approvalreadonly-root .ar-entry{display:flex;align-items:center;gap:10px;padding:11px 9px;border-bottom:1px solid var(--color-border);width:100%;text-align:left}.approvalreadonly-root input{display:block;margin-top:8px;padding:10px;max-width:550px;width:100%;border:1px solid var(--color-border)}#ar-message{min-height:1.5em}#ar-actions{border:1px solid var(--color-border);border-radius:8px;padding:20px;margin-top:18px}
+
+.ar-history {margin-top:22px;padding-top:12px;border-top:1px solid var(--color-border,#444)}
+.ar-history ol {padding-left:24px;max-height:240px;overflow:auto;}
+.ar-history li {margin:8px 0;overflow-wrap:anywhere;}
+
+.ar-history-scroll{overflow-x:auto;max-height:340px;overflow-y:auto}.ar-history-table{width:100%;border-collapse:collapse;min-width:600px}.ar-history-table th,.ar-history-table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--color-border);overflow-wrap:anywhere}.ar-history-table th{position:sticky;top:0;background:var(--color-main-background);font-weight:600}.ar-history-table td:last-child{max-width:350px}
+
+/* Deep link from Files: compact single-document workflow */
+.approvalreadonly-root.ar-compact{max-width:760px}
+.ar-compact .ar-toolbar,.ar-compact #ar-browser,.ar-compact #ar-path{display:none !important}
+.ar-compact #ar-actions{margin-top:12px}
+#ar-return{margin:8px 0 12px}
+#ar-compact-note{color:var(--color-text-maxcontrast);margin:8px 0}
