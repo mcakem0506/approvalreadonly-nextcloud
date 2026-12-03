@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<info xmlns="http://nextcloud.org/ns">
+ <id>approvalreadonly</id>
+ <name>Фиксация документов</name>
+ <summary>Фиксация документа с персональным правом снятия защиты</summary>
+ <description>Пилот Nextcloud 35: блокировка через Files Access Control, журнал истории, интеграция в меню Files, глубокие ссылки на файлы и разблокировка поставившим защиту.</description>
+ <version>0.3.6</version><licence>agpl</licence><author>Community contributors</author>
+ <namespace>ApprovalReadOnly</namespace><category>files</category>
+ <dependencies><nextcloud min-version="35" max-version="35"/><php min-version="8.3"/><app id="files_accesscontrol" min-version="6.0.2"/></dependencies>
+ <navigations><navigation><name>Фиксация документов</name><route>approvalreadonly.page.index</route><order>75</order></navigation></navigations>
+</info>
