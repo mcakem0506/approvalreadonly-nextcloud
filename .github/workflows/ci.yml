@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  php-lint:
+    name: PHP syntax (8.3)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: none
+          coverage: none
+      - name: Check syntax
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' f; do
+            php -l "$f"
+          done < <(find appinfo lib templates -type f -name '*.php' -print0)
+
+  frontend:
+    name: Build frontend (Node 24)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build
+        run: npm run build
+      - name: Check generated JavaScript syntax
+        run: node --check js/file-actions.js
+      - name: Upload compiled bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: approvalreadonly-file-actions
+          path: js/file-actions.js
+          if-no-files-found: error
+
+  publication-check:
+    name: Public source checks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the license and known sensitive patterns
+        run: bash scripts/audit-public.sh
